@@ -1,28 +1,21 @@
-// Cross-browser compatibility wrapper
-const extApi = (typeof browser !== 'undefined') ? browser : chrome;
+const api = globalThis.browser || globalThis.chrome;
 
-// Initialize default volume state on installation
-extApi.runtime.onInstalled.addListener(() => {
-  extApi.storage.local.get(['boostVolume'], (result) => {
-    if (result.boostVolume === undefined) {
-      extApi.storage.local.set({ boostVolume: 100 });
-    }
-  });
+// Session storage survives popup closure and page reloads, but clears with the browser session.
+// Removing the key on tab close ensures values are tied to live tabs, not sites.
+api.tabs.onRemoved.addListener((tabId) => {
+  api.storage.session.remove(`tabVolume:${tabId}`);
 });
 
-// Listen for messages from the popup or content scripts
-extApi.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (message.type === 'UPDATE_VOLUME') {
-    // Broadcast the volume update to all active tabs containing your content script
-    extApi.tabs.query({}, (tabs) => {
-      tabs.forEach((tab) => {
-        extApi.tabs.sendMessage(tab.id, message).catch(() => {
-          // Ignore tabs where the content script isn't injected (e.g., browser internal pages)
-        });
-      });
-    });
-    sendResponse({ status: 'success' });
+// Restore a live tab's own value after a reload.
+api.tabs.onUpdated.addListener(async (tabId, changeInfo) => {
+  if (changeInfo.status !== 'complete') return;
+  const key = `tabVolume:${tabId}`;
+  const stored = await api.storage.session.get(key);
+  if (stored[key] === undefined) return;
+  try {
+    await api.scripting.executeScript({ target: { tabId }, files: ['content.js'] });
+    await api.tabs.sendMessage(tabId, { type: 'SET_GAIN', gain: stored[key] / 100 });
+  } catch {
+    // Browser-internal and restricted pages cannot host the booster.
   }
-  
-  return true; // Keep the message channel open for asynchronous responses if needed
 });

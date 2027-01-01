@@ -5,20 +5,11 @@ let currentGainValue = 1.0;
 let connectedElements = new WeakSet();
 
 // Listen for messages from the popup
-browser.runtime.onMessage.addListener((msg) => {
+const api = globalThis.browser || globalThis.chrome;
+api.runtime.onMessage.addListener((msg) => {
   if (msg.type === 'SET_GAIN') {
     currentGainValue = msg.gain;
     applyAudioBoost();
-  }
-});
-
-// Also check storage on load so it remembers state on page navigation
-const api = (typeof browser !== 'undefined') ? browser : chrome;
-api.storage.local.get(['boostVolume']).then((stored) => {
-  if (stored.boostVolume) {
-    currentGainValue = stored.boostVolume / 100;
-    // Apply after a brief delay to let the page load its video player
-    setTimeout(applyAudioBoost, 1500);
   }
 });
 

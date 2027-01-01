@@ -1,14 +1,14 @@
 <kbd>
-<img alt="Promo Art" src="https://github.com/user-attachments/assets/639259a9-adf8-4474-a05f-c4c33c9bf240" />
+<img alt="Promo Art" src="https://chill-astro.github.io/assets/images/fvb-hero.webp" />
 </kbd>
 <br><br>
 <div align="center">
   
-`FOSS Volume Booster` is an `Open Source` and `Lightweight` `Volume Booster Extension` made for **Firefox** and **Chromium**. Up to **600%** Volume! 
+`FOSS Volume Booster` is an `Open Source` and `Lightweight` `Volume Booster Extension` made for **Firefox** and **Chromium**. Up to **1000%** Volume!
 
 Available on **Microsoft Edge Add-Ons** ( For 6.04% People Who Somehow Like This 💀 ) and **Firefox**!
   
-**Latest Stable Version :** `v1.1`
+**Latest Stable Version :** `v1.2`
 
 **Codename** : `FVB`
 
@@ -25,7 +25,7 @@ Available on **Microsoft Edge Add-Ons** ( For 6.04% People Who Somehow Like This
 - **Extremely Lightweight**! ✅
 - **NO ADS & Trackers**! ✅
 - **Clean & Minimalist UI**! ✅
-- **Boosts Volume up to 600%!** ✅
+- **Boosts Volume up to 1000%!** ✅
 
 ---
 
